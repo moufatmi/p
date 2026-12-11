@@ -1,71 +1,106 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Calendar, BookOpen, Cpu, Rocket } from 'lucide-react';
+import Seo from '../components/Seo';
+import { copy } from '../i18n/copy';
+
+type NowLinkItem = {
+  strong: string;
+  before: string;
+  linkLabel: string;
+  linkHref: string;
+  after: string;
+};
 
 const NowPage: React.FC = () => {
-  // Last updated date — change this manually when you update the page
-  const lastUpdated = 'August 2026';
+  const t = copy.en;
+
+  const renderLinkedItem = (item: NowLinkItem) => (
+    <>
+      <strong>{item.strong}</strong>
+      {item.before}
+      {item.linkLabel && item.linkHref ? (
+        item.linkHref.startsWith('http') ? (
+          <a
+            href={item.linkHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-indigo-600 underline"
+          >
+            {item.linkLabel}
+          </a>
+        ) : (
+          <Link to={item.linkHref} className="font-medium text-indigo-600 underline">
+            {item.linkLabel}
+          </Link>
+        )
+      ) : null}
+      {item.after}
+    </>
+  );
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-24 pb-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50 pb-16 pt-24">
+      <Seo
+        title={t.now.seoTitle}
+        description={t.now.seoDescription}
+        path="/#/now"
+      />
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
           {/* Header */}
           <div className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm font-mono text-gray-500">Last updated: {lastUpdated}</span>
+            <div className="mb-4 flex items-center gap-3">
+              <div className="h-3 w-3 animate-pulse rounded-full bg-green-500"></div>
+              <span className="font-mono text-sm text-gray-500">
+                {t.now.lastUpdatedLabel}: {t.now.lastUpdated}
+              </span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">What I'm Doing Now</h1>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              This is my{' '}
-              <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" className="text-indigo-600 underline decoration-indigo-300 hover:decoration-indigo-600 transition-colors">
-                /now page
+            <h1 className="mb-4 text-4xl font-extrabold text-gray-900 md:text-5xl">
+              {t.now.title}
+            </h1>
+            <p className="text-lg leading-relaxed text-gray-600">
+              {t.now.intro.before}
+              <a
+                href="https://nownownow.com/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 underline decoration-indigo-300 transition-colors hover:decoration-indigo-600"
+              >
+                {t.now.intro.link}
               </a>
-              . It's a living snapshot of what occupies my time and mind right now.
+              {t.now.intro.after}
             </p>
           </div>
 
           {/* Sections */}
           <div className="space-y-10">
-            
             {/* Currently Building */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl border border-gray-200 p-8"
+              className="rounded-2xl border border-gray-200 bg-white p-8"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
-                  <Cpu className="w-5 h-5" />
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
+                  <Cpu className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-bold text-gray-900">🔨 Currently Building</h2>
+                <h2 className="text-xl font-bold text-gray-900">
+                  {t.now.building.title}
+                </h2>
               </div>
               <ul className="space-y-4 text-gray-700">
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-blue-500 rounded-full shrink-0"></span>
-                  <span>
-                    <strong>0 Hexagon Studio</strong> — Founder & Full-Stack Systems Builder of a live social deduction entertainment platform (<a href="https://mafia.moussab.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 underline font-medium">mafia.moussab.com</a>) for Mafia/Murder Mystery events in Oujda, Morocco. Engineering single-page Next.js/Supabase booking flows, automated capacity controls, real-time admin manifests, and ecosystem expansion into custom game IP and corporate memberships.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-blue-500 rounded-full shrink-0"></span>
-                  <span>
-                    <strong>Al-Safir (السفير)</strong> — Building and scaling a specialized Hajj & Umrah agency management B2B SaaS platform (<a href="https://safir.moussab.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 underline font-medium">safir.moussab.com</a>) featuring offline-first PWA field headcount, auto-rooming algorithms, and family financial ledgers.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-blue-500 rounded-full shrink-0"></span>
-                  <span><strong>Al-Khabir AI</strong> — Iterating on the voice interface and expanding the agricultural data sources for broader Moroccan coverage.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-blue-500 rounded-full shrink-0"></span>
-                  <span><strong>moussab.com</strong> — Continuously improving this portfolio to reflect my latest work and thinking.</span>
-                </li>
+                {t.now.building.items.map((item) => (
+                  <li key={item.strong} className="flex items-start gap-3">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-500"></span>
+                    <span>{renderLinkedItem(item)}</span>
+                  </li>
+                ))}
               </ul>
             </motion.div>
 
@@ -74,19 +109,23 @@ const NowPage: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl border border-gray-200 p-8"
+              className="rounded-2xl border border-gray-200 bg-white p-8"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-emerald-50 rounded-lg text-emerald-600">
-                  <BookOpen className="w-5 h-5" />
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
+                  <BookOpen className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-bold text-gray-900">📚 Currently Reading</h2>
+                <h2 className="text-xl font-bold text-gray-900">
+                  {t.now.reading.title}
+                </h2>
               </div>
               <ul className="space-y-4 text-gray-700">
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-emerald-500 rounded-full shrink-0"></span>
-                  <span><strong>Thinking in Systems: A Primer</strong> by Donella H. Meadows — understanding system structures, feedback loops, and how to find leverage points for change.</span>
-                </li>
+                {t.now.reading.items.map((item) => (
+                  <li key={item.strong} className="flex items-start gap-3">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+                    <span>{renderLinkedItem(item)}</span>
+                  </li>
+                ))}
               </ul>
             </motion.div>
 
@@ -95,31 +134,23 @@ const NowPage: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-white rounded-2xl border border-gray-200 p-8"
+              className="rounded-2xl border border-gray-200 bg-white p-8"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-purple-50 rounded-lg text-purple-600">
-                  <Rocket className="w-5 h-5" />
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-lg bg-purple-50 p-2 text-purple-600">
+                  <Rocket className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-bold text-gray-900">🎯 Focus Areas This Quarter</h2>
+                <h2 className="text-xl font-bold text-gray-900">
+                  {t.now.focus.title}
+                </h2>
               </div>
               <ul className="space-y-4 text-gray-700">
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-purple-500 rounded-full shrink-0"></span>
-                  <span>Directing the Hult Prize On-Campus Program as Campus Director at Université Moulay Ismaïl (UMI), organizing workshops and guiding 10+ student startup teams in social entrepreneurship.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-purple-500 rounded-full shrink-0"></span>
-                  <span>Expanding the Global Shapers Oujda Hub initiatives and driving the community action plan.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-purple-500 rounded-full shrink-0"></span>
-                  <span>Deepening my work with Les Citoyens as Ambassador for the Oriental Region.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 w-2 h-2 bg-purple-500 rounded-full shrink-0"></span>
-                  <span>Preparing workshop content for the next RallyIA session.</span>
-                </li>
+                {t.now.focus.items.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-purple-500"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </motion.div>
 
@@ -128,32 +159,45 @@ const NowPage: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-white rounded-2xl border border-gray-200 p-8"
+              className="rounded-2xl border border-gray-200 bg-white p-8"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
-                  <Calendar className="w-5 h-5" />
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-lg bg-amber-50 p-2 text-amber-600">
+                  <Calendar className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-bold text-gray-900">📍 Location & Availability</h2>
+                <h2 className="text-xl font-bold text-gray-900">
+                  {t.now.location.title}
+                </h2>
               </div>
-              <div className="text-gray-700 space-y-2">
-                <p><strong>Based in:</strong> Oujda, Morocco</p>
-                <p><strong>Open to:</strong> Remote collaboration, consulting, and speaking engagements worldwide.</p>
+              <div className="space-y-2 text-gray-700">
+                <p>
+                  <strong>{t.now.location.basedInLabel}</strong>{' '}
+                  {t.now.location.basedIn}
+                </p>
+                <p>
+                  <strong>{t.now.location.openToLabel}</strong>{' '}
+                  {t.now.location.openTo}
+                </p>
                 <p className="mt-4">
-                  <a href="mailto:contact@moussab.com" className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 font-medium transition-colors">
-                    Reach out → contact@moussab.com
+                  <a
+                    href="mailto:contact@moussab.com"
+                    className="inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
+                  >
+                    {t.now.location.contact}
                   </a>
                 </p>
               </div>
             </motion.div>
-
           </div>
 
           {/* Back to Home */}
           <div className="mt-12 text-center">
-            <a href="/" className="text-gray-500 hover:text-indigo-600 transition-colors text-sm font-medium">
-              ← Back to Home
-            </a>
+            <Link
+              to="/"
+              className="text-sm font-medium text-gray-500 transition-colors hover:text-indigo-600"
+            >
+              {t.now.backHome}
+            </Link>
           </div>
         </motion.div>
       </div>

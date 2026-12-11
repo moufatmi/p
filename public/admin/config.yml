@@ -1,0 +1,128 @@
+backend:
+  name: github
+  repo: moufatmi/p
+  branch: main
+
+site_url: https://moussab.com
+display_url: https://moussab.com
+logo_url: https://moussab.com/icon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: insights
+    label: Insights
+    description: Long-form essays published at /#/insights
+    files:
+      - name: insights
+        label: Insights
+        file: src/data/insights.json
+        format: json
+        fields:
+          - label: Articles
+            name: items
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - label: Title
+                name: title
+                widget: string
+              - label: Slug
+                name: slug
+                widget: string
+                hint: Lowercase, Latin characters, hyphens only.
+              - label: Description
+                name: description
+                widget: text
+              - label: Date
+                name: date
+                widget: string
+                hint: 'YYYY-MM-DD'
+              - label: Read time
+                name: readTime
+                widget: string
+                required: false
+                hint: 'Example: 6 min read'
+              - label: Tags
+                name: tags
+                widget: list
+                required: false
+                field:
+                  label: Tag
+                  name: tag
+                  widget: string
+              - label: Content
+                name: content
+                widget: markdown
+
+  - name: lab
+    label: The Lab / Free Vault
+    description: Open frameworks, breakdowns, and project ideas published at /#/lab
+    files:
+      - name: lab
+        label: Lab resources
+        file: src/data/lab.json
+        format: json
+        fields:
+          - label: Resources
+            name: items
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - label: Title
+                name: title
+                widget: string
+              - label: Slug
+                name: slug
+                widget: string
+                hint: Lowercase, Latin characters, hyphens only.
+              - label: Description
+                name: description
+                widget: text
+              - label: Category
+                name: category
+                widget: select
+                options:
+                  - Life & Career Planning Frameworks
+                  - Book & Film Systems Breakdowns
+                  - Open Startup & Project Ideas
+              - label: Type
+                name: type
+                widget: select
+                options:
+                  - Framework
+                  - Playbook
+                  - Breakdown
+                  - Guide
+                  - Idea
+              - label: Date
+                name: date
+                widget: string
+                hint: 'YYYY-MM-DD'
+              - label: Read time
+                name: readTime
+                widget: string
+                required: false
+                hint: 'Example: 5 min read'
+              - label: Tags
+                name: tags
+                widget: list
+                required: false
+                field:
+                  label: Tag
+                  name: tag
+                  widget: string
+              - label: Content
+                name: content
+                widget: markdown
+              - label: External reference
+                name: externalUrl
+                widget: string
+                required: false
+                hint: Optional http(s) URL.
+              - label: Download URL
+                name: downloadUrl
+                widget: string
+                required: false
+                hint: Optional http(s) URL.

@@ -1,93 +1,101 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Handshake, Cpu, Mic, ArrowUpRight } from 'lucide-react';
+import { copy } from '../i18n/copy';
+
+const pathwayMeta = [
+  {
+    icon: Handshake,
+    subject: 'Strategic Partnership',
+  },
+  {
+    icon: Cpu,
+    subject: 'Systems Audit Request',
+  },
+  {
+    icon: Mic,
+    subject: 'Workshop Inquiry',
+  },
+];
 
 const Collaborate: React.FC = () => {
-  const pathways = [
-    {
-      icon: Handshake,
-      title: 'Strategic Partnership',
-      target: 'For Global Organizations & NGOs',
-      description: "Looking for a curator or strategic partner to bridge high-level policy with ground-level socio-economic execution? Let's align our objectives.",
-      action: 'Initiate Dialogue',
-      link: 'mailto:contact@moussab.com?subject=Strategic Partnership'
-    },
-    {
-      icon: Cpu,
-      title: 'AI & Systems Consulting',
-      target: 'For Startups & Enterprise',
-      description: 'Is your current operational system chaotic? I audit structural inefficiencies and build AI-assisted tools to streamline your workflows.',
-      action: 'Request Audit',
-      link: 'mailto:contact@moussab.com?subject=Systems Audit Request'
-    },
-    {
-      icon: Mic,
-      title: 'Speaking & Workshops',
-      target: 'For Conferences & Hubs',
-      description: 'I conduct hands-on workshops on AI integration, problem formulation, and the philosophy of technology for future scenarios.',
-      action: 'Book a Session',
-      link: 'mailto:contact@moussab.com?subject=Workshop Inquiry'
-    }
-  ];
+  const t = copy.en;
+  const year = Math.max(2026, new Date().getFullYear());
 
   return (
-    <section id="collaborate" className="py-24 bg-white text-gray-900 border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-sm font-mono text-indigo-600 uppercase tracking-widest mb-4">Let's Build Together</h2>
-          <h3 className="text-3xl md:text-5xl font-bold mb-6">Collaboration Pathways</h3>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            I don't just take on "gigs". I partner with organizations and individuals who want to re-engineer their systems for massive impact.
+    <section id="collaborate" className="border-t border-gray-100 bg-white py-24 text-gray-900">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-16 text-center">
+          <h2 className="mb-4 font-mono text-sm uppercase tracking-widest text-indigo-600">
+            {t.collaborate.eyebrow}
+          </h2>
+          <h3 className="mb-6 text-3xl font-bold md:text-5xl">
+            {t.collaborate.title}
+          </h3>
+          <p className="mx-auto max-w-2xl text-xl text-gray-600">
+            {t.collaborate.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pathways.map((path, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="flex flex-col h-full bg-gray-50 border border-gray-200 rounded-2xl p-8 hover:border-indigo-300 hover:shadow-xl transition-all duration-300 group"
-            >
-              <div className="mb-6 inline-flex p-4 rounded-xl bg-white text-indigo-600 border border-gray-200 shadow-sm group-hover:scale-110 transition-transform">
-                <path.icon className="w-8 h-8" />
-              </div>
-              <h4 className="text-2xl font-bold mb-2 text-gray-900">{path.title}</h4>
-              <span className="text-xs font-mono text-indigo-600 uppercase tracking-wider mb-4 block">{path.target}</span>
-              <p className="text-gray-600 leading-relaxed mb-8 flex-grow">
-                {path.description}
-              </p>
-
-              <a
-                href={path.link}
-                className="mt-auto inline-flex items-center justify-between w-full p-4 rounded-lg bg-white text-gray-800 hover:bg-indigo-600 hover:text-white transition-colors border border-gray-200 group-hover:border-indigo-500 font-medium shadow-sm"
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          {t.collaborate.pathways.map((path, index) => {
+            const meta = pathwayMeta[index];
+            const Icon = meta.icon;
+            return (
+              <motion.div
+                key={path.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-gray-50 p-8 transition-all duration-300 hover:border-indigo-300 hover:shadow-xl"
               >
-                {path.action}
-                <ArrowUpRight className="w-5 h-5" />
-              </a>
-            </motion.div>
-          ))}
+                <div className="mb-6 inline-flex self-start rounded-xl border border-gray-200 bg-white p-4 text-indigo-600 shadow-sm transition-transform group-hover:scale-110">
+                  <Icon className="h-8 w-8" />
+                </div>
+                <h4 className="mb-2 text-2xl font-bold text-gray-900">{path.title}</h4>
+                <span className="mb-4 block font-mono text-xs uppercase tracking-wider text-indigo-600">
+                  {path.target}
+                </span>
+                <p className="mb-8 flex-grow leading-relaxed text-gray-600">
+                  {path.description}
+                </p>
+
+                <a
+                  href={`mailto:contact@moussab.com?subject=${encodeURIComponent(
+                    meta.subject
+                  )}`}
+                  className="mt-auto inline-flex w-full items-center justify-between rounded-lg border border-gray-200 bg-white p-4 font-medium text-gray-800 shadow-sm transition-colors hover:bg-indigo-600 hover:text-white group-hover:border-indigo-500"
+                >
+                  {path.action}
+                  <ArrowUpRight className="h-5 w-5" />
+                </a>
+              </motion.div>
+            );
+          })}
         </div>
 
-        <div className="mt-20 pt-10 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex flex-wrap gap-6 justify-center md:justify-start">
-            <a href="https://linkedin.com/in/moussabfatmi" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-indigo-600 transition-colors font-medium">
-              LinkedIn
+        <div className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-gray-200 pt-10 md:flex-row">
+          <div className="flex flex-wrap justify-center gap-6 md:justify-start">
+            <a href="https://linkedin.com/in/moussabfatmi" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              {t.collaborate.links.linkedin}
             </a>
-            <a href="https://github.com/moufatmi" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-indigo-600 transition-colors font-medium">
-              GitHub
+            <a href="https://github.com/moufatmi" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              {t.collaborate.links.github}
             </a>
-            <a href="mailto:contact@moussab.com" className="text-gray-500 hover:text-indigo-600 transition-colors font-medium">
-              Email
+            <a href="mailto:contact@moussab.com" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              {t.collaborate.links.email}
             </a>
-            <a href="/card.html" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-indigo-600 transition-colors font-medium">
-              Digital Card / البطاقة الرقمية
+            <Link to="/lab" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              {t.collaborate.links.lab}
+            </Link>
+            <a href="/card.html" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              {t.collaborate.links.card}
             </a>
           </div>
           <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} Moussab Fatmi | مصعب فاطمي. All systems operational.
+            {t.collaborate.copyright(year)}
           </p>
         </div>
       </div>

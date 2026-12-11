@@ -1,21 +1,24 @@
 {
-  "name": "Moussab Fatmi | مصعب فاطمي Portfolio",
-  "short_name": "MF Portfolio",
-  "description": "Portfolio professionnel de Moussab Fatmi | مصعب فاطمي, conseillère en voyages",
+  "name": "Moussab Fatmi",
+  "short_name": "Moussab",
+  "description": "Systems Thinker & AI Builder — software, advisory programs, and live ventures across Africa and the Arab World.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f9fafb",
+  "theme_color": "#4f46e5",
   "icons": [
     {
-      "src": "/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/main-pp.jpeg",
+      "sizes": "762x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }

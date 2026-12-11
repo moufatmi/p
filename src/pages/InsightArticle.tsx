@@ -3,8 +3,13 @@ import { motion } from 'framer-motion';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { getInsightBySlug } from '../data/insights';
 import { ArrowLeft, Clock, Calendar, Share2 } from 'lucide-react';
+import MarkdownContent from '../components/MarkdownContent';
+import Seo from '../components/Seo';
+import { copy } from '../i18n/copy';
+import { formatDate } from '../lib/content';
 
 const InsightArticle: React.FC = () => {
+  const t = copy.en;
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getInsightBySlug(slug) : undefined;
 
@@ -18,13 +23,20 @@ const InsightArticle: React.FC = () => {
       await navigator.share({ title: post.title, text: post.description, url });
     } else {
       await navigator.clipboard.writeText(url);
-      alert('Link copied to clipboard!');
+      alert(t.common.shareCopied);
     }
   };
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-16">
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white pb-16 pt-24">
+      <Seo
+        title={`${post.title} — ${t.insightArticle.seoSuffix}`}
+        description={post.description}
+        path={`/#/insights/${post.slug}`}
+        type="article"
+        publishedTime={post.date}
+      />
+      <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -32,81 +44,79 @@ const InsightArticle: React.FC = () => {
           {/* Back link */}
           <Link
             to="/insights"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-indigo-600 transition-colors text-sm font-medium mb-8"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-indigo-600"
           >
-            <ArrowLeft className="w-4 h-4" />
-            All Insights
+            <ArrowLeft className="h-4 w-4" />
+            {t.insightArticle.allInsights}
           </Link>
 
           {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {post.tags.map(tag => (
-              <span key={tag} className="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-mono rounded-md">
+          <div className="mb-6 flex flex-wrap gap-2">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md bg-indigo-50 px-3 py-1 font-mono text-xs text-indigo-600"
+              >
                 {tag}
               </span>
             ))}
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+          <h1 className="mb-6 text-3xl font-extrabold leading-tight text-gray-900 md:text-4xl lg:text-5xl">
             {post.title}
           </h1>
 
           {/* Meta */}
-          <div className="flex items-center justify-between pb-8 mb-10 border-b border-gray-200">
-            <div className="flex items-center gap-5 text-sm text-gray-500">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-8">
+            <div className="flex flex-wrap items-center gap-5 text-sm text-gray-500">
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" />
-                {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                <Calendar className="h-4 w-4" />
+                {formatDate(post.date)}
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4" />
+                <Clock className="h-4 w-4" />
                 {post.readTime}
               </span>
             </div>
             <button
+              type="button"
               onClick={handleShare}
-              className="flex items-center gap-2 text-sm text-gray-500 hover:text-indigo-600 transition-colors"
+              className="flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-indigo-600"
             >
-              <Share2 className="w-4 h-4" />
-              Share
+              <Share2 className="h-4 w-4" />
+              {t.insightArticle.share}
             </button>
           </div>
 
           {/* Content */}
-          <div
-            className="prose prose-lg prose-gray max-w-none
-              prose-headings:font-bold prose-headings:text-gray-900
-              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-              prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-6
-              prose-strong:text-gray-900
-              prose-ul:my-6 prose-ul:space-y-2
-              prose-li:text-gray-700
-              prose-a:text-indigo-600 prose-a:underline prose-a:decoration-indigo-300
-              hover:prose-a:decoration-indigo-600"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          <MarkdownContent content={post.content} />
 
           {/* Footer CTA */}
-          <div className="mt-16 pt-10 border-t border-gray-200">
-            <div className="bg-gray-50 rounded-2xl p-8 text-center">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Want to discuss this further?</h3>
-              <p className="text-gray-600 mb-6">
-                I'm always open to conversations about AI, systems thinking, and impactful technology.
+          <div className="mt-16 border-t border-gray-200 pt-10">
+            <div className="rounded-2xl bg-gray-50 p-8 text-center">
+              <h3 className="mb-3 text-xl font-bold text-gray-900">
+                {t.insightArticle.ctaTitle}
+              </h3>
+              <p className="mb-6 text-gray-600">
+                {t.insightArticle.ctaText}
               </p>
               <a
                 href="mailto:contact@moussab.com"
-                className="inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 transition-colors hover:bg-indigo-700"
               >
-                Start a Conversation
+                {t.insightArticle.ctaButton}
               </a>
             </div>
           </div>
 
           {/* Back to Home */}
           <div className="mt-8 text-center">
-            <Link to="/" className="text-gray-500 hover:text-indigo-600 transition-colors text-sm font-medium">
-              ← Back to Home
+            <Link
+              to="/"
+              className="text-sm font-medium text-gray-500 transition-colors hover:text-indigo-600"
+            >
+              {t.insightArticle.backHome}
             </Link>
           </div>
         </motion.div>

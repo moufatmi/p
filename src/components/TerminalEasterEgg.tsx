@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal as TerminalIcon, X, Minus, Square } from 'lucide-react';
+import { Terminal as TerminalIcon } from 'lucide-react';
 
 type OutputLine = { text: string; type: 'output' | 'error' | 'success' | 'input' };
 
@@ -8,7 +8,8 @@ const COMMANDS: Record<string, () => OutputLine[]> = {
   help: () => [
     { text: 'Available commands:', type: 'success' },
     { text: '  --thesis        Read my core philosophy', type: 'output' },
-    { text: '  --impact        View systems re-engineered', type: 'output' },
+    { text: '  --impact        View the ecosystem', type: 'output' },
+    { text: '  --lab           Open the free vault', type: 'output' },
     { text: '  --shaper        Global Shapers Community', type: 'output' },
     { text: '  --contact       Get in touch', type: 'output' },
     { text: '  clear           Clear terminal output', type: 'output' },
@@ -20,20 +21,25 @@ const COMMANDS: Record<string, () => OutputLine[]> = {
     { text: '  [Law] + [Community Leadership] + [AI] = Structural Optimization', type: 'output' },
   ],
   '--impact': () => [
-    { text: '> Systems Re-Engineered & Ventures:', type: 'success' },
-    { text: '  [1] 0 Hexagon Studio: Live Social Deduction Entertainment Platform', type: 'output' },
-    { text: '      Founder & Full-Stack Systems Builder (Next.js, Supabase, Admin Dashboard)', type: 'output' },
-    { text: '  [2] Al-Safir (السفير): Hajj & Umrah Agency B2B SaaS Platform', type: 'output' },
-    { text: '  [3] Al-Khabir AI: Voice-activated agri-intelligence for farmers', type: 'output' },
+    { text: '> The Moussab Ecosystem:', type: 'success' },
+    { text: '  [Systems & Tech]', type: 'output' },
+    { text: '  • Al-Safir: offline-first Hajj & Umrah agency SaaS — Live/MVP', type: 'output' },
+    { text: '  • ERP & Logistics Superbrain: modular enterprise systems — In Development', type: 'output' },
+    { text: '  • Al-Khabir AI & Fikriya: Darija voice-first agri-tech + cognitive CRM', type: 'output' },
     { text: '      🏆 Award: Territorial Impact & Public Utility (Ramadan IA)', type: 'output' },
-    { text: '  [4] Atlas Source: Global E-Commerce & SEO Strategy', type: 'output' },
-    { text: '  [5] Strategic Talent Positioning for sports professionals', type: 'output' },
+    { text: '  • Atlas Source: digital commerce infrastructure for artisans', type: 'output' },
+    { text: '  [Advisory, Training & Institutional Impact]', type: 'output' },
+    { text: '  • Financial & Tech Structuring, team workshops, institutional programs', type: 'output' },
+    { text: '  [Ventures, Experiences & Media]', type: 'output' },
+    { text: '  • Hexagon Studio: live social deduction — mafia.moussab.com', type: 'output' },
+    { text: '  • Strategic Talent Positioning + Next-Gen Educational Content', type: 'output' },
   ],
+  '--lab': () => {
+    window.location.href = '/#/lab';
+    return [{ text: 'Opening the Lab / Free Vault...', type: 'success' }];
+  },
   '--shaper': () => [
     { text: '> Community Leadership:', type: 'success' },
-    { text: '  [Hult Prize Foundation]', type: 'output' },
-    { text: '  • Campus Director @ Université Moulay Ismaïl (UMI)', type: 'output' },
-    { text: '  • Leading social entrepreneurship & incubating 10+ student startups', type: 'output' },
     { text: '  [World Economic Forum]', type: 'output' },
     { text: '  • Active Curator for Oujda Hub', type: 'output' },
     { text: '  • Driving dialogue, action, and local socio-economic impact', type: 'output' },
@@ -56,7 +62,7 @@ const COMMANDS: Record<string, () => OutputLine[]> = {
 const WELCOME_LINES: OutputLine[] = [
   { text: '╔══════════════════════════════════════╗', type: 'success' },
   { text: '║     Welcome to the terminal of       ║', type: 'success' },
-  { text: '║         Moussab Fatmi | مصعب فاطمي v2.0           ║', type: 'success' },
+  { text: '║         Moussab Fatmi v2.0           ║', type: 'success' },
   { text: '╚══════════════════════════════════════╝', type: 'success' },
   { text: "Type 'help' to see available commands.", type: 'output' },
   { text: '', type: 'output' },
@@ -121,8 +127,10 @@ const TerminalEasterEgg: React.FC = () => {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2 }}
-        className="fixed bottom-6 right-6 z-40 bg-gray-900 text-green-400 p-3.5 rounded-xl shadow-2xl hover:bg-gray-800 transition-all duration-200 flex items-center gap-2 group"
+        className="fixed bottom-6 end-6 z-40 hidden items-center gap-2 rounded-xl bg-gray-900 p-3.5 text-green-400 shadow-2xl transition-all duration-200 hover:bg-gray-800 group sm:flex"
         title="Open terminal"
+        aria-label="Open terminal"
+        data-terminal-trigger
       >
         <TerminalIcon className="w-5 h-5" />
         <span className="text-xs font-mono hidden group-hover:inline-block whitespace-nowrap">
@@ -166,7 +174,7 @@ const TerminalEasterEgg: React.FC = () => {
                   height: 'min(500px, calc(100vh - 32px))',
                   pointerEvents: 'auto',
                 }}
-                className="bg-gray-950 rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-700"
+                className="flex flex-col overflow-hidden rounded-2xl border border-gray-700 bg-gray-950 font-mono shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Title Bar */}

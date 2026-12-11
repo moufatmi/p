@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "slug": "life-architecture-canvas",
+      "title": "The Life Architecture Canvas",
+      "description": "A one-page framework for designing a career and life that fit the person you are becoming — not just the job market you inherited.",
+      "category": "Life & Career Planning Frameworks",
+      "type": "Framework",
+      "date": "2026-12-01",
+      "readTime": "6 min read",
+      "tags": [
+        "Life Design",
+        "Career",
+        "Strategy",
+        "Clarity"
+      ],
+      "content": "## Why a canvas?\n\nMost career advice starts with a job title. That is backwards. A title is an output. The inputs are your energy, constraints, leverage, and the problems you are willing to stay with long enough to solve.\n\nThe Life Architecture Canvas is a one-page thinking tool. Fill it in slowly, then revisit it every quarter.\n\n## The five layers\n\n### 1. Purpose\n\nWhat are you optimizing for beyond money and status? Write one sentence that would still be true if your job disappeared tomorrow.\n\n### 2. Energy\n\nList the activities that give you energy and the ones that drain it. Be specific. \"Meetings\" is too broad. \"Negotiating scope with a client\" is useful.\n\n### 3. Leverage\n\nWhat do you know, build, or access that other people need? Your leverage is usually a combination of a skill, a network, and a lived experience.\n\n### 4. Constraints\n\nName the real constraints: location, family, health, capital, time, visa status. Constraints are not obstacles to the plan. They are part of the design brief.\n\n### 5. Ninety-day bets\n\nChoose three bets you can test in the next ninety days. Each bet needs a signal that tells you whether to continue, pivot, or stop.\n\n## Fill it in\n\n| Layer | Your answer |\n| --- | --- |\n| Purpose |  |\n| Energy |  |\n| Leverage |  |\n| Constraints |  |\n| 90-day bets |  |\n\n## How to use it\n\nDo not turn this into a vision board. Turn it into a decision filter. Before saying yes to a project, ask: does this strengthen my leverage, respect my constraints, and move one of my bets forward?\n\nIf the answer is no, the opportunity is probably someone else's."
+    },
+    {
+      "slug": "90-day-career-positioning-sprint",
+      "title": "The 90-Day Career Positioning Sprint",
+      "description": "A practical sprint for moving from \"I do many things\" to a clear, credible professional position that the market can understand.",
+      "category": "Life & Career Planning Frameworks",
+      "type": "Playbook",
+      "date": "2026-11-18",
+      "readTime": "5 min read",
+      "tags": [
+        "Career",
+        "Positioning",
+        "Personal Brand",
+        "Execution"
+      ],
+      "content": "## The problem with being versatile\n\nVersatility is an asset until nobody can explain what you do. The market does not buy a list of skills. It buys a clear promise.\n\nThis sprint is designed to create that promise in ninety days.\n\n## Weeks 1–2: Inventory\n\n- List every project you have shipped, led, or rescued.\n- For each one, write the problem, the action, and the measurable result.\n- Mark the three stories you would happily tell for the next year.\n\n## Weeks 3–4: Pattern recognition\n\nLook for the repeated problem, not the repeated tool. You may discover that your real position is \"I make messy operations legible\" rather than \"I am a full-stack developer.\"\n\n## Weeks 5–6: Market test\n\nTalk to ten people who have the problem you want to solve. Do not pitch them. Ask what the problem costs them, what they have tried, and what a good outcome looks like.\n\n## Weeks 7–10: Proof asset\n\nBuild one public proof asset:\n\n- a case study,\n- a teardown,\n- a small tool,\n- or a workshop.\n\nIt should demonstrate the promise, not just describe it.\n\n## Weeks 11–12: Distribution\n\nPublish the asset, update your profiles, and ask five trusted people for one specific introduction. Measure conversations, not likes.\n\n## The rule\n\nYou are not trying to be everywhere. You are trying to be unmistakable to one audience."
+    },
+    {
+      "slug": "thinking-in-systems-core-takeaways",
+      "title": "Thinking in Systems — Core Takeaways",
+      "description": "A compact systems breakdown of Donella Meadows’ Thinking in Systems: stocks, flows, feedback loops, leverage points, and why good intentions produce bad systems.",
+      "category": "Book & Film Systems Breakdowns",
+      "type": "Breakdown",
+      "date": "2026-10-22",
+      "readTime": "7 min read",
+      "tags": [
+        "Systems Thinking",
+        "Books",
+        "Feedback Loops",
+        "Leverage Points"
+      ],
+      "content": "## The book in one sentence\n\nSystems produce their own behavior. If you want different behavior, change the structure, not just the people inside it.\n\n## Stocks, flows, and time\n\nA stock is anything that accumulates or depletes: trust, cash, inventory, reputation, fatigue. A flow is the rate at which it changes. Most bad decisions come from ignoring the delay between a flow and its visible effect.\n\n## Feedback loops\n\n- **Balancing loops** stabilize a system. They push back when a variable drifts too far from a target.\n- **Reinforcing loops** amplify change. They create growth or collapse.\n\nA system with a strong reinforcing loop and a weak balancing loop is a story waiting to become a crisis.\n\n## The leverage points that matter most\n\nMeadows gives us a hierarchy. In practice, the highest-leverage points are usually:\n\n1. The goal of the system.\n2. The rules that govern it.\n3. The information flows that let actors see consequences.\n4. The incentives that shape behavior.\n5. The structure of stocks and flows.\n\nChanging a parameter is easy. Changing a goal is uncomfortable. That is why most organizations do the easy thing.\n\n## Why good people produce bad systems\n\nPeople inside a system often respond rationally to the incentives they are given. If customer support is rewarded for speed, quality will erode. If a team is rewarded for shipping features, maintenance will disappear.\n\nDo not ask who is to blame. Ask what behavior the system is selecting for.\n\n## A question to keep\n\n> What would have to be true for the current behavior to be the rational response?\n\nThat question turns blame into design."
+    },
+    {
+      "slug": "the-social-dilemma-incentive-systems",
+      "title": "The Social Dilemma — An Incentive Systems Breakdown",
+      "description": "A systems reading of The Social Dilemma: attention markets, engagement loops, and the governance gap behind algorithmic amplification.",
+      "category": "Book & Film Systems Breakdowns",
+      "type": "Breakdown",
+      "date": "2026-09-14",
+      "readTime": "6 min read",
+      "tags": [
+        "Media",
+        "AI Ethics",
+        "Incentives",
+        "Governance"
+      ],
+      "content": "## The film’s real argument\n\nThe Social Dilemma is often reduced to \"phones are addictive.\" The stronger argument is about incentives: when attention is the product, engagement is the metric, and algorithmic amplification is the engine.\n\n## The loop\n\n1. Users produce behavioral data.\n2. Models predict what will hold attention.\n3. The feed optimizes for predicted engagement.\n4. Engagement produces more data.\n5. The loop reinforces itself.\n\nThis is a reinforcing feedback loop. It does not need a villain to run. It needs a metric.\n\n## The missing balancing loop\n\nA healthy system needs a balancing loop: regulation, transparency, user control, or platform accountability. When the balancing loop is weaker than the reinforcing loop, the system drifts toward extreme outcomes.\n\n## What governance would change\n\n- **Information flows:** users should be able to see why they are seeing something.\n- **Rules:** recommendation systems should be auditable.\n- **Goals:** platforms should be measured on well-being, not only time spent.\n- **Incentives:** business models should not require manipulation to survive.\n\n## The takeaway for builders\n\nEvery product team is designing a system of incentives, whether it admits it or not. The ethical question is not \"is this feature useful?\" It is \"what behavior does this feature make rational over time?\"\n\nThat is the intersection I care about: law, AI engineering, and ethical systems design."
+    },
+    {
+      "slug": "open-startup-ideas-morocco-arab-world",
+      "title": "10 Open Startup Ideas for Morocco & the Arab World",
+      "description": "Ten commercially viable, locally grounded startup directions — from offline-first B2B tools to cultural IP and civic infrastructure.",
+      "category": "Open Startup & Project Ideas",
+      "type": "Idea",
+      "date": "2026-08-30",
+      "readTime": "8 min read",
+      "tags": [
+        "Startups",
+        "Morocco",
+        "B2B SaaS",
+        "Civic Tech"
+      ],
+      "content": "## How to read this list\n\nThese are directions, not validated businesses. Each idea becomes interesting only when paired with a specific customer, a painful workflow, and a distribution advantage.\n\n## 1. Offline-first field operations for service SMEs\n\nTravel, logistics, construction, and agriculture all have field teams working with poor connectivity. Sell reliability, not software.\n\n## 2. Compliance-as-a-service for small importers\n\nCustoms, invoices, and documentation are still managed in WhatsApp threads. A guided workflow with document validation is a real wedge.\n\n## 3. Alumni and community infrastructure for universities\n\nUniversities run events but lose the relationship graph after graduation. A lightweight community operating system could own that layer.\n\n## 4. Cultural IP and live entertainment\n\nHexagon Studio is an example: social deduction games, local stories, and recurring memberships. The moat is brand and community, not code.\n\n## 5. Procurement intelligence for artisans\n\nHelp cooperatives respond to international buyers with consistent catalogs, pricing, and compliance documentation.\n\n## 6. AI-assisted Darija customer support\n\nLocal businesses need support automation that understands code-switching, voice notes, and regional vocabulary.\n\n## 7. Financial operations for family businesses\n\nMulti-owner ledgers, informal credit, and cash reconciliation are still unsolved for many SMEs.\n\n## 8. Micro-fulfillment for cross-border commerce\n\nA shared operations layer for Moroccan sellers who want to serve Europe without building their own logistics.\n\n## 9. Civic participation tooling for municipalities\n\nParticipatory budgeting, local issue tracking, and transparent follow-up. Sell to institutions, not citizens.\n\n## 10. Vertical AI copilots for regulated work\n\nLaw, accounting, insurance, and healthcare have high documentation costs and low tolerance for hallucination. The opportunity is workflow plus verification.\n\n## The filter\n\nPick an idea where you have unfair access: a customer segment you understand, a distribution channel you already own, or a problem you have personally suffered. Everything else is a hobby."
+    },
+    {
+      "slug": "validate-local-b2b-saas-in-7-days",
+      "title": "How to Validate a Local B2B SaaS Idea in 7 Days",
+      "description": "A low-budget validation sprint for founders in emerging markets: find the workflow, quantify the pain, and earn the right to build.",
+      "category": "Open Startup & Project Ideas",
+      "type": "Playbook",
+      "date": "2026-07-12",
+      "readTime": "5 min read",
+      "tags": [
+        "Validation",
+        "B2B SaaS",
+        "Customer Discovery",
+        "Morocco"
+      ],
+      "content": "## Day 1: Choose one workflow\n\nDo not validate a market. Validate a workflow inside one company. \"Hajj agency room allocation\" is a workflow. \"Travel software\" is a category.\n\n## Day 2: Find five operators\n\nTalk to the people who actually do the work, not only the owner. Ask them to walk you through the last time the workflow failed.\n\n## Day 3: Quantify the cost\n\nCalculate hours, error rate, rework, and lost revenue. If the cost is not measurable, the urgency is probably not real.\n\n## Day 4: Sketch the intervention\n\nDraw the smallest possible product that removes the highest-cost step. It can be a form, a spreadsheet automation, or a WhatsApp bot.\n\n## Day 5: Test the promise\n\nShow the sketch and ask for a commitment: a pilot, a deposit, or a scheduled onboarding session. Interest is not validation. Commitment is.\n\n## Day 6: Check distribution\n\nHow will the next ten customers hear about this? If the answer is \"social media,\" keep looking. Local B2B usually moves through associations, accountants, consultants, and referrals.\n\n## Day 7: Decide\n\n- **Build** if you have a painful workflow, a measurable cost, and at least one committed pilot.\n- **Refine** if the pain is real but the buyer is unclear.\n- **Stop** if the workflow is annoying but not expensive.\n\n## The bias to avoid\n\nFounders in emerging markets often build for the most visible customer, not the one with budget. Visibility is not willingness to pay."
+    }
+  ]
+}

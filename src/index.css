@@ -4,8 +4,20 @@
 
 html, body {
   cursor: url('/cursor/fe9749ee-bdfb-4f77-8205-fe75b62a6f8a.png') 4 4, auto !important;
+  direction: ltr;
+  overflow-x: clip;
 }
 
 a, button {
   cursor: url('/cursor/fe9749ee-bdfb-4f77-8205-fe75b62a6f8a.png') 4 4, pointer !important;
+}
+
+section[id],
+main[id] {
+  scroll-margin-top: 6rem;
+}
+
+::selection {
+  background-color: #4f46e5;
+  color: #fff;
 }

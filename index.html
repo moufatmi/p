@@ -18,59 +18,62 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
     rel="stylesheet" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'><text y='60' font-size='60'>🧠</text></svg>" />
+  <!-- Icons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/main-pp.jpeg" />
+  <link rel="mask-icon" href="/icon.svg" color="#4f46e5" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Primary Meta Tags -->
-  <title>Moussab Fatmi | مصعب فاطمي | Systems Thinker & AI Builder</title>
-  <meta name="title" content="Moussab Fatmi | مصعب فاطمي | Systems Thinker & AI Builder" />
-  <meta name="description"
-    content="I build AI-powered systems that solve real problems in Africa and the Arab World — informed by law, philosophy, and deep systems thinking." />
+  <!-- Primary Meta Tags (Helmet replaces the data-rh tags after React mounts) -->
+  <title>Moussab Fatmi | Systems Thinker & AI Builder</title>
+  <meta name="description" data-rh="true"
+    content="I build AI-powered systems and the structures around them — software, advisory programs, and live ventures that solve real problems in Africa and the Arab World." />
 
   <!-- SEO Meta Tags -->
-  <meta name="author" content="Moussab Fatmi | مصعب فاطمي | مصعب فاطمي" />
+  <meta name="author" content="Moussab Fatmi" />
+  <meta name="application-name" content="Moussab Fatmi" />
   <meta name="keywords"
     content="AI Builder, Systems Thinker, Global Shaper, WEF Oujda Hub, Technology Philosophy, Law and AI, Full Stack Developer, Morocco Tech" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://moussab.com" />
+  <meta name="robots" content="index, follow" data-rh="true" />
+  <link rel="canonical" href="https://moussab.com/" data-rh="true" />
 
   <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://moussab.com" />
-  <meta property="og:title" content="Moussab Fatmi | مصعب فاطمي | Systems Thinker & AI Builder" />
-  <meta property="og:description"
-    content="I build AI-powered systems that solve real problems in Africa and the Arab World — informed by law, philosophy, and deep systems thinking." />
-  <meta property="og:site_name" content="Moussab Fatmi | مصعب فاطمي" />
-  <meta property="og:image" content="https://moussab.com/main-pp.jpeg" />
+  <meta property="og:type" content="website" data-rh="true" />
+  <meta property="og:url" content="https://moussab.com/" data-rh="true" />
+  <meta property="og:title" content="Moussab Fatmi | Systems Thinker & AI Builder" data-rh="true" />
+  <meta property="og:description" data-rh="true"
+    content="I build AI-powered systems and the structures around them — software, advisory programs, and live ventures that solve real problems in Africa and the Arab World." />
+  <meta property="og:site_name" content="Moussab Fatmi" />
+  <meta property="og:image" content="https://moussab.com/main-pp.jpeg" data-rh="true" />
   <meta property="og:image:secure_url" content="https://moussab.com/main-pp.jpeg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="762" />
   <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="Moussab Fatmi | مصعب فاطمي" />
+  <meta property="og:image:alt" content="Moussab Fatmi" data-rh="true" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Moussab Fatmi | مصعب فاطمي | Systems Thinker & AI Builder" />
-  <meta name="twitter:description"
-    content="I build AI-powered systems that solve real problems in Africa and the Arab World — informed by law, philosophy, and deep systems thinking." />
-  <meta name="twitter:image" content="https://moussab.com/main-pp.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" data-rh="true" />
+  <meta name="twitter:title" content="Moussab Fatmi | Systems Thinker & AI Builder" data-rh="true" />
+  <meta name="twitter:description" data-rh="true"
+    content="I build AI-powered systems and the structures around them — software, advisory programs, and live ventures that solve real problems in Africa and the Arab World." />
+  <meta name="twitter:image" content="https://moussab.com/main-pp.jpeg" data-rh="true" />
 
   <!-- Theme Color -->
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="color-scheme" content="light" />
 
   <!-- Critical CSS -->
   <style>
     html {
       scroll-behavior: smooth;
-      background-color: #0a0a0a;
+      background-color: #f9fafb;
     }
 
     body {
       opacity: 0;
       transition: opacity 0.3s ease;
-      background-color: #0a0a0a;
-      color: #e5e5e5;
+      background-color: #f9fafb;
+      color: #111827;
     }
 
     body.loaded {
@@ -83,19 +86,21 @@
     }
   </style>
 
+  <!-- English-only rendering; direction is fixed to LTR. -->
+
   <!-- Structured Data -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "@id": "https://moussab.com/#person",
-      "name": "Moussab Fatmi | مصعب فاطمي",
-      "alternateName": "مصعب فاطمي",
+      "name": "Moussab Fatmi",
+      "alternateName": "Moussab Fatmi",
       "image": "https://moussab.com/main-pp.jpeg",
       "jobTitle": "Systems Thinker & AI Builder",
-      "description": "I build AI-powered systems that solve real problems in Africa and the Arab World.",
+      "description": "I build AI-powered systems and the advisory structures, ventures, and media around them — solving real problems in Africa and the Arab World.",
       "url": "https://moussab.com",
-      "email": "moussabfatmi@gmail.com",
+      "email": "contact@moussab.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Oujda",
@@ -107,9 +112,11 @@
       ],
       "knowsAbout": [
         "Artificial Intelligence",
+        "AI Governance",
         "Systems Thinking",
         "Philosophy of Science",
         "Software Engineering",
+        "B2B SaaS",
         "Global Shapers",
         "Community Leadership"
       ]

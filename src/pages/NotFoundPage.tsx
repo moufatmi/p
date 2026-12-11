@@ -1,89 +1,34 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import Seo from '../components/Seo';
+import { copy } from '../i18n/copy';
 
 const NotFoundPage: React.FC = () => {
-  const [coords, setCoords] = useState({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
-
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      setCoords({ x: event.clientX, y: event.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  // Create a radial gradient mask centered on the mouse
-  const maskStyle: React.CSSProperties = {
-    WebkitMaskImage: `radial-gradient(circle 180px at ${coords.x}px ${coords.y}px, white 80%, transparent 100%)`,
-    maskImage: `radial-gradient(circle 180px at ${coords.x}px ${coords.y}px, white 80%, transparent 100%)`,
-    transition: 'mask-position 0.1s, -webkit-mask-position 0.1s',
-  };
+  const t = copy.en;
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        width: '100vw',
-        background: 'url("https://wallpapercave.com/wp/6SLzBEY.jpg") no-repeat center center',
-        backgroundSize: 'cover',
-        overflow: 'hidden',
-        position: 'relative',
-        fontFamily: 'monospace',
-      }}
-    >
-      <div
-        style={{
-          ...maskStyle,
-          height: '100vh',
-          width: '100vw',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          pointerEvents: 'none', // Let mouse events pass through
-        }}
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 px-4 pb-16 pt-24 text-center">
+      <Seo
+        title={t.notFound.seoTitle}
+        description={t.notFound.seoDescription}
+        path="/not-found"
+        noindex
+      />
+      <p className="mb-4 font-mono text-sm uppercase tracking-[0.2em] text-indigo-500">
+        {t.notFound.code}
+      </p>
+      <h1 className="mb-4 text-4xl font-extrabold text-gray-900 md:text-5xl">
+        {t.notFound.title}
+      </h1>
+      <p className="mb-8 max-w-md text-gray-600">{t.notFound.description}</p>
+      <Link
+        to="/"
+        className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-200 transition-colors hover:bg-indigo-700"
       >
-        <h1
-          style={{
-            color: '#011718',
-            fontSize: '15em',
-            textAlign: 'center',
-            textShadow:
-              '-5px 5px 0px rgba(0,0,0,0.7), -10px 10px 0px rgba(0,0,0,0.4), -15px 15px 0px rgba(0,0,0,0.2)',
-            fontWeight: 'bold',
-            margin: 0,
-            lineHeight: 1,
-          }}
-        >
-          404
-        </h1>
-        <h2
-          style={{
-            color: 'black',
-            fontSize: '5em',
-            textShadow: '-5px 5px 0px rgba(0,0,0,0.7)',
-            textAlign: 'center',
-            marginTop: '-150px',
-            fontWeight: 'bold',
-          }}
-        >
-          Uh, Ohh
-        </h2>
-        <h3
-          style={{
-            color: 'white',
-            marginLeft: '30px',
-            fontSize: '2em',
-            textShadow: '-5px 5px 0px rgba(0,0,0,0.7)',
-            marginTop: '-40px',
-            fontWeight: 'bold',
-          }}
-        >
-          Sorry we can't find what you are looking for 'cuz it's so dark in here
-        </h3>
-      </div>
+        <ArrowLeft className="h-4 w-4" />
+        {t.notFound.backHome}
+      </Link>
     </div>
   );
 };
