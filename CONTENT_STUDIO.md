@@ -2,6 +2,18 @@
 
 There are two ways to publish content to this site. Both edit the same JSON files, and both trigger the GitHub Pages workflow after a commit to `main`.
 
+## Site lock
+
+The public site is currently **locked pending verification**. `LaunchGate` returns a responsive `Moussab` teaser for every app route; existing claims are not rendered. `public/card.html` is also replaced by a locked teaser. Public `SEO`, `robots`, `sitemap`, `image-sitemap`, `card`, and `site.webmanifest` outputs are set to pending/noindex.
+
+To render the existing English app in a local or production build, set:
+
+```text
+VITE_REVEAL_SITE=true
+```
+
+Revealing the app also requires restoring the locked `public/card.html`, `public/robots.txt`, `public/image-sitemap.xml`, `public/site.webmanifest`, `scripts/postbuild.mjs`, and `index.html` metadata, and verifying every claim first. The `VITE_REVEAL_SITE` flag only controls `App`, not the permanently replaced static files.
+
 ## 1. `/m-vault` — built-in studio
 
 1. Open `https://moussab.com/#/m-vault`.

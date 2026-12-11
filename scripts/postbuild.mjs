@@ -5,12 +5,6 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const today = new Date().toISOString().slice(0, 10);
 
-const readItems = (file) => {
-  const content = fs.readFileSync(path.join(root, 'src', 'data', file), 'utf8');
-  const parsed = JSON.parse(content);
-  return Array.isArray(parsed.items) ? parsed.items : [];
-};
-
 const escapeXml = (value) =>
   value
     .replaceAll('&', '&amp;')
@@ -29,27 +23,9 @@ const url = (loc, { lastmod = today, changefreq = 'monthly', priority = '0.7' })
     '  </url>',
   ].join('\n');
 
-const insights = readItems('insights.json');
-const lab = readItems('lab.json');
-
+// The site is intentionally locked pending verification. Do not publish hidden routes.
 const urls = [
-  url('https://moussab.com/', { changefreq: 'weekly', priority: '1.0' }),
-  url('https://moussab.com/#/now', { priority: '0.8' }),
-  url('https://moussab.com/#/insights', { changefreq: 'weekly', priority: '0.9' }),
-  ...insights.map((post) =>
-    url(`https://moussab.com/#/insights/${post.slug}`, {
-      lastmod: post.date || today,
-      priority: '0.7',
-    })
-  ),
-  url('https://moussab.com/#/lab', { changefreq: 'weekly', priority: '0.9' }),
-  ...lab.map((item) =>
-    url(`https://moussab.com/#/lab/${item.slug}`, {
-      lastmod: item.date || today,
-      priority: '0.7',
-    })
-  ),
-  url('https://moussab.com/card.html', { priority: '0.7' }),
+  url('https://moussab.com/', { changefreq: 'monthly', priority: '1.0' }),
 ];
 
 const sitemap = [
@@ -65,5 +41,5 @@ fs.copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'));
 fs.writeFileSync(path.join(dist, '.nojekyll'), '', 'utf8');
 
 console.log(
-  `Postbuild: wrote sitemap.xml (${urls.length} URLs), 404.html, and .nojekyll`
+  `Postbuild: wrote locked sitemap.xml (${urls.length} URL), 404.html, and .nojekyll`
 );

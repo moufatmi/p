@@ -25,7 +25,7 @@ const COMMANDS: Record<string, () => OutputLine[]> = {
     { text: '  [Systems & Tech]', type: 'output' },
     { text: '  • Al-Safir: offline-first Hajj & Umrah agency SaaS — Live/MVP', type: 'output' },
     { text: '  • ERP & Logistics Superbrain: modular enterprise systems — In Development', type: 'output' },
-    { text: '  • Al-Khabir AI & Fikriya: Darija voice-first agri-tech + cognitive CRM', type: 'output' },
+    { text: '  • Al-Khabir AI: Darija voice-first agri-tech', type: 'output' },
     { text: '      🏆 Award: Territorial Impact & Public Utility (Ramadan IA)', type: 'output' },
     { text: '  • Atlas Source: digital commerce infrastructure for artisans', type: 'output' },
     { text: '  [Advisory, Training & Institutional Impact]', type: 'output' },
@@ -51,7 +51,10 @@ const COMMANDS: Record<string, () => OutputLine[]> = {
     { text: '> Initiate Dialogue:', type: 'success' },
     { text: '  📍 Oujda, Morocco (Global Scope)', type: 'output' },
     { text: '  📧 contact@moussab.com', type: 'output' },
+    { text: '  📞 +212 6 98 57 02 82', type: 'output' },
     { text: '  🔗 linkedin.com/in/moussabfatmi', type: 'output' },
+    { text: '  📸 instagram.com/moussabfatmi', type: 'output' },
+    { text: '  🐙 github.com/moufatmi', type: 'output' },
   ],
   '--write': () => {
     window.location.href = '/#/m-vault';

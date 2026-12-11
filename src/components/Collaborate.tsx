@@ -1,7 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Handshake, Cpu, Mic, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Cpu,
+  Handshake,
+  Instagram,
+  Mic,
+  Phone,
+} from 'lucide-react';
 import { copy } from '../i18n/copy';
 
 const pathwayMeta = [
@@ -78,13 +85,21 @@ const Collaborate: React.FC = () => {
 
         <div className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-gray-200 pt-10 md:flex-row">
           <div className="flex flex-wrap justify-center gap-6 md:justify-start">
-            <a href="https://linkedin.com/in/moussabfatmi" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+            <a href="https://linkedin.com/in/moussabfatmi" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-gray-500 transition-colors hover:text-indigo-600">
               {t.collaborate.links.linkedin}
             </a>
-            <a href="https://github.com/moufatmi" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+            <a href="https://www.instagram.com/moussabfatmi" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+              {t.collaborate.links.instagram}
+            </a>
+            <a href="tel:+212698570282" className="inline-flex items-center gap-1.5 font-medium text-gray-500 transition-colors hover:text-indigo-600">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {t.collaborate.links.phone}
+            </a>
+            <a href="https://github.com/moufatmi" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-gray-500 transition-colors hover:text-indigo-600">
               {t.collaborate.links.github}
             </a>
-            <a href="mailto:contact@moussab.com" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">
+            <a href="mailto:contact@moussab.com" className="inline-flex items-center gap-1.5 font-medium text-gray-500 transition-colors hover:text-indigo-600">
               {t.collaborate.links.email}
             </a>
             <Link to="/lab" className="font-medium text-gray-500 transition-colors hover:text-indigo-600">

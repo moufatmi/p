@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
+import LaunchGate from './components/LaunchGate';
 import Navbar from './components/Navbar';
 import TerminalEasterEgg from './components/TerminalEasterEgg';
 
@@ -29,7 +30,13 @@ const CardRedirect = () => {
   return null;
 };
 
+const SITE_UNLOCKED = import.meta.env.VITE_REVEAL_SITE === 'true';
+
 function App() {
+  if (!SITE_UNLOCKED) {
+    return <LaunchGate />;
+  }
+
   return (
     <Router>
       <ScrollToTop />

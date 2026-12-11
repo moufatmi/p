@@ -262,6 +262,8 @@ const en = {
     ],
     links: {
       linkedin: 'LinkedIn',
+      instagram: 'Instagram',
+      phone: 'Phone',
       github: 'GitHub',
       email: 'Email',
       lab: 'The Lab',

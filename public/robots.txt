@@ -1,9 +1,7 @@
-# Allow public content
+# Keep pending, unverified content out of public search results.
 User-agent: *
-Allow: /
+Disallow: /
+
+# Administration and private publishing surfaces
 Disallow: /admin/
 Disallow: /m-vault
-
-# Sitemap locations
-Sitemap: https://moussab.com/sitemap.xml
-Sitemap: https://moussab.com/image-sitemap.xml

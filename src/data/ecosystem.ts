@@ -121,15 +121,15 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
     id: 'alkhabir',
     pillar: 'systems',
     icon: Sprout,
-    title: 'Al-Khabir AI & Fikriya',
-    subtitle: 'Darija voice-first agri-tech + cognitive CRM tools',
+    title: 'Al-Khabir AI',
+    subtitle: 'Darija voice-first agri-tech',
     category: 'AI Engineering · Civic Tech',
     meta: 'Award Winner / Lab',
     badge: { label: 'Award Winner / Lab', tone: 'amber' },
     problem:
-      'Rural farmers lack localized, actionable agricultural intelligence. Screen-first products assume connectivity, literacy, and habits that do not match the reality of smallholders. Local teams also lack lightweight tools for organizing relationships and field knowledge.',
+      'Rural farmers lack localized, actionable agricultural intelligence. Screen-first products assume connectivity, literacy, and habits that do not match the reality of smallholders.',
     solution:
-      'Al-Khabir AI uses voice-first Darija interaction to deliver hyper-local agricultural guidance without requiring high tech-literacy. Fikriya extends the same cognitive-systems approach to CRM and knowledge workflows.',
+      'Al-Khabir AI uses voice-first Darija interaction to deliver hyper-local agricultural guidance without requiring high tech-literacy.',
     impact:
       'Won the Territorial Impact & Public Utility award at the Ramadan IA Hackathon and continues as a lab for voice-first, context-aware AI in the Arab world.',
     award: '🏆 Territorial Impact & Public Utility — Ramadan IA Hackathon',

@@ -186,6 +186,24 @@ const NowPage: React.FC = () => {
                     {t.now.location.contact}
                   </a>
                 </p>
+                <p className="mt-2">
+                  <a
+                    href="tel:+212698570282"
+                    className="inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
+                  >
+                    Phone +212 6 98 57 02 82
+                  </a>
+                </p>
+                <p className="mt-2">
+                  <a
+                    href="https://www.instagram.com/moussabfatmi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
+                  >
+                    Instagram @moussabfatmi
+                  </a>
+                </p>
               </div>
             </motion.div>
           </div>
