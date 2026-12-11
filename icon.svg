@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Moussab Fatmi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5" />
+      <stop offset="0.55" stop-color="#2563eb" />
+      <stop offset="1" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <path d="M118 372V158h58l80 120 80-120h58v214h-54V240l-84 124-84-124v132z" fill="#ffffff" />
+  <circle cx="404" cy="108" r="18" fill="#bbf7d0" />
+</svg>
