@@ -1,164 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moussab Fatmi</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent-color: #38bdf8;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 20px;
-            padding: 30px;
-            width: 100%;
-            max-width: 380px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-        }
-
-        .avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #818cf8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            font-size: 32px;
-            font-weight: bold;
-            color: #ffffff;
-            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
-        }
-
-        h1 {
-            margin: 0 0 5px 0;
-            font-size: 22px;
-        }
-
-        .title {
-            color: var(--accent-color);
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .bio {
-            color: var(--text-sub);
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 25px;
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 25px;
-        }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-            border-radius: 10px;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .btn:hover {
-            background-color: var(--accent-color);
-            color: #0f172a;
-            font-weight: bold;
-        }
-
-        .qr-section {
-            background-color: rgba(0, 0, 0, 0.2);
-            padding: 15px;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        #qrcode {
-            background: white;
-            padding: 8px;
-            border-radius: 8px;
-        }
-
-        .qr-label {
-            font-size: 11px;
-            color: var(--text-sub);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="A new chapter for Moussab is in preparation. Public details remain sealed until verified." />
+  <title>Moussab | Something bigger is being built</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: clamp(1rem, 4vw, 3rem);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(79, 70, 229, .28), transparent 32rem),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, .12), transparent 30rem),
+        #030712;
+      color: #f8fafc;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      position: relative;
+      width: min(100%, 46rem);
+      padding: clamp(1.5rem, 5vw, 4rem);
+      border: 1px solid rgba(148, 163, 184, .18);
+      border-radius: clamp(1.25rem, 4vw, 2.5rem);
+      background: rgba(15, 23, 42, .78);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .45);
+      text-align: center;
+      backdrop-filter: blur(18px);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 15%;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #818cf8, transparent);
+    }
+    .portrait {
+      display: block;
+      width: clamp(4.5rem, 18vw, 7rem);
+      height: clamp(4.5rem, 18vw, 7rem);
+      margin: 0 auto 1.5rem;
+      border: 1px solid rgba(129, 140, 248, .32);
+      border-radius: 1.25rem;
+      object-fit: cover;
+      object-position: center 12%;
+      box-shadow: 0 0 45px rgba(79, 70, 229, .25);
+    }
+    .eyebrow {
+      display: block;
+      margin-bottom: 1rem;
+      color: #a5b4fc;
+      font-size: clamp(.65rem, 2vw, .75rem);
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 12ch;
+      margin: 0 auto;
+      color: #f8fafc;
+      font-size: clamp(2.5rem, 11vw, 5rem);
+      line-height: .9;
+      letter-spacing: -.065em;
+    }
+    h1 span { display: block; color: #a5b4fc; }
+    p {
+      max-width: 36rem;
+      margin: 1.5rem auto 0;
+      color: #94a3b8;
+      font-size: clamp(.9rem, 3vw, 1.05rem);
+      line-height: 1.7;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .contact-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .65rem;
+      margin-top: .75rem;
+    }
+    .contact-options a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(148, 163, 184, .2);
+      border-radius: .75rem;
+      padding: .65rem .5rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .contact-options a:hover { border-color: rgba(129, 140, 248, .5); }
+    a.button {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: .8rem;
+      padding: .75rem 1rem;
+      color: inherit;
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 750;
+    }
+    a.primary { background: #4f46e5; color: white; }
+    a.secondary { border: 1px solid rgba(148, 163, 184, .22); color: #e2e8f0; }
+    .footer {
+      margin-top: 2rem;
+      color: #64748b;
+      font-size: .72rem;
+      letter-spacing: .04em;
+    }
+    @media (max-width: 520px) {
+      .actions { flex-direction: column; }
+      a.button { width: 100%; }
+      .contact-options { grid-template-columns: 1fr; }
+      h1 { max-width: 10ch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="card">
-    <div class="avatar">M</div>
-    <h1>Moussab Fatmi</h1>
-    <span class="title">Systems Thinker &amp; AI Builder</span>
-    
-    <p class="bio">
-        Systems thinker and AI builder creating software and community projects that solve real problems in Africa and the Arab World, at the intersection of law, leadership, and engineering.
-    </p>
-
-    <div class="links">
-        <a href="https://moussab.com" class="btn" target="_blank" rel="noopener noreferrer">🌐 Personal website (moussab.com)</a>
-        <a href="https://safir.moussab.com" class="btn" target="_blank" rel="noopener noreferrer">🧭 Al-Safir</a>
-        <a href="https://mafia.moussab.com" class="btn" target="_blank" rel="noopener noreferrer">🎮 Hexagon Studio</a>
-        <a href="https://moussab.com/#/lab" class="btn" target="_blank" rel="noopener noreferrer">🧪 The Lab</a>
-        <a href="mailto:contact@moussab.com" class="btn">✉️ Email</a>
+  <main class="card">
+    <img class="portrait" src="/main-pp.jpeg" alt="Moussab" loading="eager" />
+    <span class="eyebrow">Personal umbrella brand · Pending verification</span>
+    <h1>Something bigger<span> is being built.</span></h1>
+    <p>Moussab.com is being prepared. Public claims, stories, products, and credentials remain sealed until verified and ready.</p>
+    <div class="actions">
+      <a class="button primary" href="https://moussab.com">Return to moussab.com</a>
+      <a class="button secondary" href="mailto:contact@moussab.com">Start a conversation</a>
     </div>
-
-    <div class="qr-section">
-        <div id="qrcode"></div>
-        <span class="qr-label">Scan to visit my personal website</span>
+    <div class="contact-options" aria-label="Conversation options">
+      <a href="mailto:contact@moussab.com">Email</a>
+      <a href="tel:+212698570282">Phone</a>
+      <a href="https://linkedin.com/in/moussabfatmi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/moussabfatmi" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://github.com/moufatmi" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
-</div>
-
-<script>
-    // Generate a QR code for the personal website.
-    new QRCode(document.getElementById("qrcode"), {
-        text: "https://moussab.com",
-        width: 110,
-        height: 110,
-        colorDark : "#0f172a",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-    });
-</script>
-
+    <div class="footer">Moussab · Worldwide ambition. Verified reality. Coming next.</div>
+  </main>
 </body>
 </html>
